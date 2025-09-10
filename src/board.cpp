@@ -47,7 +47,7 @@ std::array<std::string,18> board::getDisplay(std::array<int,32>& moveTo) const {
     " \\"+(moveTo[13]==-1?"=":std::to_string(moveTo[13]))+"==+"+(moveTo[12]==-1?"=":std::to_string(moveTo[12]))+"==+"+(moveTo[29]==-1?"=":std::to_string(moveTo[29]))+"==/ ",
         };
 }
-int board::getFutureGames(std::array<board,7>& futureGames, int roll,std::array<int,32>& moveTo) const {
+int board::getFutureGames(std::array<board,7>& futureGames, int roll) const {
     int numberStates=0;
     bool player0turn = positions[32]==0;
     if (roll!=0) {
@@ -65,7 +65,6 @@ int board::getFutureGames(std::array<board,7>& futureGames, int roll,std::array<
                         futureGames[numberStates].positions=positions;
                         --futureGames[numberStates].positions[fromId];
                         ++futureGames[numberStates].positions[toId];
-                        moveTo[toId]=numberStates;
 
                         if (to!=4 && to != 8 && to !=14) {
                             futureGames[numberStates].positions[32]=player0turn?1:0;

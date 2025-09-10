@@ -20,12 +20,12 @@ int playGames(int games, player& playerA, player& playerB, int thread_seed) {
     for (int i = 0; i < games/2; ++i) {
         int turn=0;
 
-        if ( playGame(false,{playerA,playerB},gen,turn)) {
+        if ( playGame({playerA,playerB},gen,turn)) {
             ++player1Wins;
         }
         turn=0;
 
-        if ( !playGame(false,{playerB,playerA},gen,turn)) {
+        if ( !playGame({playerB,playerA},gen,turn)) {
             ++player1Wins;
         }
     }

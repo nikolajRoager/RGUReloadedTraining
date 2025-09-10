@@ -10,26 +10,32 @@
 
 class player {
     private:
-    bool isBot;
-    int playerNumber;
     std::array<int16_t, 33*33> brain;
 
     public:
 
     [[nodiscard]] int getValue(const board& board) const;
 
-    player(int _playerNumber ,bool _isBot);
+    player();
 
-    player(int _playerNumber ,bool _isBot, std::ifstream& brainFile);
+    player(std::ifstream& brainFile);
+
+    //Copies existing brain into this
+    player(const std::array<int16_t, 33*33>& _brain) :brain(_brain) {};
+
+
+    //Get a list of players, whose brains are direct neighbours of our brain
+    [[nodiscard]] std::array<player,561> getNeighbours() const;
+
 
     void printBrain() const;
-
-    [[nodiscard]] bool isHuman() const { return !isBot; }
 
     ///Have the player choose which option they like best
     ///@param moves The list of possible moves (only the first numberMoves are considered)
     ///@param numberMoves how many moves there actually are
-    [[nodiscard]] int ChooseMove (int numberMoves, const std::array<board,7>& moves, bool useGraphics) const noexcept;
+    [[nodiscard]] int ChooseMove (int playerNumber,int numberMoves, const std::array<board,7>& moves) const noexcept;
+
+
 };
 
 #endif //ROYALGAMEOFURRELOADED_PLAYER_H
